@@ -59,22 +59,32 @@ doppelskill check path/to/your/SKILL.md /tmp/anthropic-skills --all --fail-on no
 
 ---
 
-## 3. Estimated Cost per Run (1 Skill vs. Multiple Marketplaces)
+## 3. Actual Measured Token Usage & Cost (Our Live Runs)
 
-Grounded directly in our measured `gemini-decision-1` token footprints:
-- **3-question deep mode (shipped v0.1):** `~27,580` input tokens for 20 skills → **`~1,350` input tokens/skill** (plus ~500 tokens for the shared target `SKILL.md`).
-- **1-question triage mode (planned v0.2 `--two-stage`):** **`~450` input tokens/skill** (1 `noul` question/skill, up to 1,000 skills/call).
-- **Gemini Decisions API pricing:** **~$0.10 per 1M input tokens**, **$0.00 output tokens**.
+These are the exact token counts returned by `gemini-decision-1` during our live runs and the actual cost incurred at Gemini Decisions API pricing (**$0.10 per 1M input tokens**, **$0.00 output tokens**):
 
-| Scenario | Marketplaces | Total Skills | Mode | API Calls | Est. Input Tokens | Output Tokens | Est. Cost / Run |
+| Live Run | Catalog Size | Questions Evaluated | API Calls | Input Tokens Taken | Output Tokens Taken | Actual Cost Incurred |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `examples/marketplace` (`ship-nextjs-app`) | 3 skills | 9 | 1 | **2,118** | **0** | **$0.00021** |
+| `anthropics/skills` — Test A (`slide-deck-architect`) | 20 skills | 60 | 1 | **27,581** | **0** | **$0.00276** |
+| `anthropics/skills` — Test B (`finops-token-budget-forecaster`) | 20 skills | 60 | 1 | **27,586** | **0** | **$0.00276** |
+| **Total (all 3 live runs combined)** | — | **129** | **3** | **57,285** | **0** | **$0.00573** |
+
+From our 20-skill `anthropics/skills` runs, each candidate skill averaged **~1,350 input tokens** in 3-question deep mode (plus ~500 tokens for the shared target `SKILL.md`) and **0 output tokens**.
+
+---
+
+## 4. Projected Scaling Costs (1 Skill vs. Multiple Marketplaces)
+
+Extrapolating from our measured footprint (`~1,350` input tokens/skill for 3-question deep mode, `~450` input tokens/skill for 1-question `noul` triage):
+
+| Scenario | Marketplaces | Total Skills | Mode | API Calls | Projected Input Tokens | Output Tokens | Projected Cost / Run |
 | :--- | :---: | :---: | :--- | :---: | :---: | :---: | :---: |
-| `examples/marketplace` *(measured)* | 1 | 3 | 3-Q deep (v0.1) | 1 | 2,118 | 0 | **$0.00021** |
-| `anthropics/skills` *(measured)* | 1 | 20 | 3-Q deep (v0.1) | 1 | 27,581 | 0 | **$0.00276** |
-| Multi-plugin workspace | 3–5 | 100 | 3-Q deep (`batch=50`, v0.1) | 2 | ~136,000 | 0 | **~$0.0136** |
-| Enterprise multi-marketplace | 10 | 500 | 3-Q deep (`batch=100`, v0.1) | 5 | ~677,500 | 0 | **~$0.0678** |
-| Enterprise multi-marketplace | 10 | 500 | **2-stage funnel** *(planned v0.2)* | 2 | ~253,000 | 0 | **~$0.0253** |
-| Large ecosystem | 25 | 1,000 | **2-stage funnel** *(planned v0.2)* | 2 | ~491,000 | 0 | **~$0.0491** |
-| Global marketplace index | 50+ | 5,000 | **2-stage funnel** *(planned v0.2)* | 6 | ~2,320,000 | 0 | **~$0.2320** |
+| Multi-plugin workspace | 3–5 | 100 | 3-Q deep (`batch=50`, v0.1) | 2 | ~136,000 | 0 | ~$0.0136 |
+| Enterprise multi-marketplace | 10 | 500 | 3-Q deep (`batch=100`, v0.1) | 5 | ~677,500 | 0 | ~$0.0678 |
+| Enterprise multi-marketplace | 10 | 500 | **2-stage funnel** *(planned v0.2)* | 2 | ~253,000 | 0 | ~$0.0253 |
+| Large ecosystem | 25 | 1,000 | **2-stage funnel** *(planned v0.2)* | 2 | ~491,000 | 0 | ~$0.0491 |
+| Global marketplace index | 50+ | 5,000 | **2-stage funnel** *(planned v0.2)* | 6 | ~2,320,000 | 0 | ~$0.2320 |
 
 ### Cost Comparison vs. a Normal Generative LLM (500 Skills across 10 Marketplaces)
 

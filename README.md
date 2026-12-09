@@ -38,7 +38,7 @@ report = analyzer.analyze_paths("examples/candidate_skill/SKILL.md", "examples/m
 | :--- | :--- |
 | **[Developer Guide](docs/DEVELOPER_GUIDE.md)** | Python library API, CLI reference, CI/CD GitHub Actions gate, and custom `DecisionsProvider` plugins |
 | **[Methodology & Scaling](docs/METHODOLOGY.md)** | Decisions API 3-question formulation (`noul` / `choice` / `score`), why Decisions beats LLMs & cosine similarity, and multi-marketplace scaling |
-| **[Benchmarks & Cost Analysis](docs/BENCHMARKS.md)** | Live evaluation against `anthropics/skills` (20 skills, 1 API call, 0 output tokens, ~$0.0028/run) and cost projections up to 5,000 skills |
+| **[Benchmarks & Cost Analysis](docs/BENCHMARKS.md)** | Live runs against `anthropics/skills` (20 skills, 1 API call, 27.6k input / 0 output tokens, $0.00276 actual cost/run) and multi-marketplace projections |
 | **[Contributing](CONTRIBUTING.md)** | Local setup, tests, linting, and adding new Decisions providers |
 
 ---
