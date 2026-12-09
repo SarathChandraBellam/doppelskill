@@ -142,6 +142,19 @@ doppelskill check path/to/SKILL.md path/to/marketplace --provider openai --model
 
 ---
 
+## Benchmarks & Cost Analysis
+
+Tested live against [**`anthropics/skills`**](https://github.com/anthropics/skills) (20 real skills, 60 typed questions in **1 single API call**, **0 output tokens**):
+
+| Test Skill | Expected | Result (`gemini-decision-1`) | Input Tokens | Output Tokens | Est. Cost |
+| :--- | :--- | :--- | :---: | :---: | :---: |
+| `slide-deck-architect` *(close intent)* | Match `pptx` | **DUPLICATE** `pptx` (`P=0.83`), **OVERLAP** `theme-factory` (`P=0.13`) | 27,581 | 0 | ~$0.0028 |
+| `finops-token-budget-forecaster` *(vocabulary trap)* | No match | **0 duplicates, 0 overlaps** (`claude-api` `P=0.01`) | 27,586 | 0 | ~$0.0028 |
+
+See [docs/BENCHMARKS.md](docs/BENCHMARKS.md) for the full test methodology, detailed tables, and cost scaling breakdown.
+
+---
+
 ## Development
 
 ```bash
