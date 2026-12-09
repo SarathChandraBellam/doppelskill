@@ -56,7 +56,7 @@ Each candidate pair is classified from all three calibrated signals:
 
 ## 4. Scaling Strategy: 1 Skill vs. Multiple Marketplaces
 
-> **Implementation status:** Recursive nested-folder scanning and automatic chunked batching (`batch_size`) are **shipped in v0.1**. Native multi-marketplace `--catalog` flags, concurrent batch workers, and the `--two-stage` coarse-to-fine funnel are **planned for v0.2** (see the [Roadmap in README.md](../README.md#roadmap-whats-shipped-vs-whats-next)).
+> **Implementation status:** Recursive nested-folder scanning and automatic chunked batching (`batch_size`) are **shipped in v0.1**. Native multi-marketplace `--catalog` flags, concurrent batch workers, and the `--two-stage` coarse-to-fine funnel are **planned for v0.2** (see the [Roadmap in README.md](../README.md#roadmap)).
 
 ### 1. Unified Multi-Marketplace Folder (Shipped v0.1) → Federated `--catalog` (Planned v0.2)
 - **Today (v0.1):** Place multiple marketplace repos under one root directory (e.g., `marketplaces/anthropic/`, `marketplaces/vercel/`, `marketplaces/cloudflare/`) and run `doppelskill check`. The scanner traverses all nested marketplaces and preserves plugin namespaces.
