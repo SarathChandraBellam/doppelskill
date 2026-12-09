@@ -142,7 +142,7 @@ doppelskill check path/to/SKILL.md path/to/marketplace --provider openai --model
 
 ---
 
-## Benchmarks & Cost Analysis
+## Benchmarks, Methodology & Scaling Costs
 
 Tested live against [**`anthropics/skills`**](https://github.com/anthropics/skills) (20 real skills, 60 typed questions in **1 single API call**, **0 output tokens**):
 
@@ -151,7 +151,12 @@ Tested live against [**`anthropics/skills`**](https://github.com/anthropics/skil
 | `slide-deck-architect` *(close intent)* | Match `pptx` | **DUPLICATE** `pptx` (`P=0.83`), **OVERLAP** `theme-factory` (`P=0.13`) | 27,581 | 0 | ~$0.0028 |
 | `finops-token-budget-forecaster` *(vocabulary trap)* | No match | **0 duplicates, 0 overlaps** (`claude-api` `P=0.01`) | 27,586 | 0 | ~$0.0028 |
 
-See [docs/BENCHMARKS.md](docs/BENCHMARKS.md) for the full test methodology, detailed tables, and cost scaling breakdown.
+**Multi-marketplace scaling (1 skill vs. N marketplaces):**
+- **100 skills (3–5 marketplaces):** ~2 API calls, **~$0.014 / run**
+- **500 skills (10 marketplaces, 2-stage funnel):** ~2 API calls, **~$0.025 / run** (~20×–100× cheaper than generative LLM pairwise prompting)
+- **5,000 skills (50+ marketplaces, 2-stage funnel):** ~6 API calls, **~$0.23 / run**
+
+See [docs/BENCHMARKS.md](docs/BENCHMARKS.md) for the full benchmark walkthrough, Decisions API methodology, why Decisions beats generative LLMs & cosine similarity, and multi-marketplace scaling architecture.
 
 ---
 
